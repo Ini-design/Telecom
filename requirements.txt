@@ -1,0 +1,22 @@
+# Core ML & embeddings
+sentence-transformers>=2.2.2
+numpy>=1.24.0
+faiss-cpu>=1.13.2
+
+# Dataset streaming
+datasets>=2.13.0
+protobuf<4
+
+# Web frameworks & realtime
+fastapi>=0.135.3
+pydantic>=2.12.5
+uvicorn>=0.18.0
+websockets>=10.4
+gradio[oauth,mcp]==6.10.0
+spaces>=0.48.1
+
+# Google GenAI client
+google-genai>=1.70.0
+
+# Utilities
+click<8.1
