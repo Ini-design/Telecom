@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Telecom AI Support Console</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1>Telecom GenAI Assistant</h1>
+          <p class="subtitle">Network &amp; Customer Diagnostics • Live Eval &amp; Analytics</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="status-pill" id="health-pill" title="Backend status">
+          <span class="status-indicator"></span>
+          <span id="health-text">Checking...</span>
+        </div>
+
+        <label class="session-box">
+          <span>Session</span>
+          <input type="text" id="session-input" value="default" maxlength="64" />
+        </label>
+
+        <button type="button" class="btn btn-outline" id="new-session-btn">New Session</button>
+        <button type="button" class="btn btn-outline" id="toggle-panel-btn">Insights</button>
+      </div>
+    </header>
+
+    <!-- Main Full-Screen Workspace -->
+    <main class="workspace">
+      <!-- Chat Column -->
+      <section class="chat-column">
+        <div class="messages" id="messages">
+          <div class="message assistant-msg">
+            <div class="bubble">
+              <p><strong>Welcome to Telecom AI Support.</strong> Ask about network connectivity, data speeds, or call issues—live streaming responses, evaluation scores, and session analytics will appear here.</p>
+            </div>
+          </div>
+        </div>
+
+        <form class="composer" id="chat-form">
+          <textarea
+            id="query-input"
+            rows="1"
+            maxlength="2000"
+            placeholder="Describe your telecom issue (e.g., data is slow or call not going through)..."
+            required
+          ></textarea>
+          <div class="composer-actions">
+            <button type="button" class="btn btn-stop hidden" id="stop-btn">Stop</button>
+            <button type="submit" class="btn btn-primary" id="send-btn">Send</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Insights Panel: Evaluation & Analytics -->
+      <aside class="insights-panel" id="insights-panel">
+        <div class="panel-header">
+          <h2>Evaluation &amp; Analytics</h2>
+          <button type="button" class="icon-btn" id="clear-insights-btn" title="Clear insights">Clear</button>
+        </div>
+
+        <div class="panel-section">
+          <h3>Latest Response Evaluation</h3>
+          <div id="evaluation-card" class="card empty-state">
+            No evaluation data yet. Send a message to inspect grounding, score, and hallucination risk.
+          </div>
+        </div>
+
+        <div class="panel-section analytics-section">
+          <h3>Session Analytics (<span id="analytics-count">0</span>)</h3>
+          <div id="analytics-list" class="analytics-list">
+            <div class="card empty-state">No analytics recorded yet.</div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
